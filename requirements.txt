@@ -1,0 +1,113 @@
+# Project Requirements and Dependencies
+# This project uses Node.js and npm (Node Package Manager) for dependency management.
+
+## System Requirements
+- Node.js: v24.10.0 or later
+- npm: Recommended latest version
+
+## Project Structure
+The project is divided into several modules. Each module has its own dependencies managed via 'package.json'.
+
+---
+
+## 1. vocalize-backend
+**Directory:** /vocalize-backend
+**Installation:** 
+```bash
+cd vocalize-backend
+npm install
+```
+
+### Dependencies:
+- bcrypt ^6.0.0
+- cors ^2.8.6
+- dotenv ^17.3.1
+- express ^5.2.1
+- jsonwebtoken ^9.0.3
+- multer ^2.1.1
+- mysql2 ^3.18.2
+
+### Dev Dependencies:
+- nodemon ^3.1.14
+
+---
+
+## 2. vocalize-dashboard (Main Frontend)
+**Directory:** /vocalize-dashboard
+**Installation:** 
+```bash
+cd vocalize-dashboard
+npm install
+```
+
+### Dependencies:
+- react ^19.2.3
+- react-dom ^19.2.3
+- react-scripts 5.0.1
+- lucide-react ^0.562.0
+- recharts ^3.6.0
+- web-vitals ^2.1.4
+- multer ^2.1.1
+- @testing-library/dom ^10.4.1
+- @testing-library/jest-dom ^6.9.1
+- @testing-library/react ^16.3.1
+- @testing-library/user-event ^13.5.0
+
+### Dev Dependencies:
+- tailwindcss ^3.4.17
+- autoprefixer ^10.4.23
+- postcss ^8.5.6
+
+---
+
+## 3. admin-dashboard
+**Directory:** /admin-dashboard
+**Installation:** 
+```bash
+cd admin-dashboard
+npm install
+```
+
+### Dependencies:
+- react ^19.2.3
+- react-dom ^19.2.3
+- react-scripts 5.0.1
+- lucide-react ^0.562.0
+- recharts ^3.6.0
+- web-vitals ^2.1.4
+- @testing-library/dom ^10.4.1
+- @testing-library/jest-dom ^6.9.1
+- @testing-library/react ^16.3.1
+- @testing-library/user-event ^13.5.0
+
+### Dev Dependencies:
+- tailwindcss ^3.4.17
+- autoprefixer ^10.4.23
+- postcss ^8.5.6
+
+---
+
+## 4. vocalizeweb-marketing
+**Directory:** /vocalizeweb-marketing
+**Installation:** 
+```bash
+cd vocalizeweb-marketing
+npm install
+```
+
+### Dependencies:
+- react ^19.2.0
+- react-dom ^19.2.0
+
+### Dev Dependencies:
+- vite ^8.0.0-beta.13
+- tailwindcss ^4.2.1
+- autoprefixer ^10.4.27
+- postcss ^8.5.8
+- eslint ^9.39.1
+- @vitejs/plugin-react ^5.1.1
+
+---
+
+## Deployment Note
+When sending this project to another system, do NOT include 'node_modules' folders. The recipient should run 'npm install' in each project directory as listed above to recreate the environment perfectly.
