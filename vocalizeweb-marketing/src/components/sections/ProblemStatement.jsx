@@ -27,10 +27,10 @@ const cards = [
 ];
 
 export default function ProblemStatement() {
-    const light = LOCKED_LIGHT;
+    const light = { ...LOCKED_LIGHT, bg: '#ffffff' };
 
     return (
-        <section style={{ background: light.bg, color: light.text, padding: '120px 0', position: 'relative', overflow: 'hidden' }}>
+        <section style={{ background: light.bg, color: light.text, padding: '60px 0', position: 'relative', overflow: 'hidden' }}>
             {/* Subtle texture */}
             <div style={{
                 position: 'absolute', inset: 0,
@@ -66,21 +66,21 @@ export default function ProblemStatement() {
                                         gridColumn: i === 2 ? 'span 2' : undefined,
                                         padding: '22px 20px', borderRadius: 18,
                                         background: dark ? light.cardAlt : light.card,
-                                        border: `1px solid ${light.border}`,
+                                        border: '1px solid #283618',
                                         boxShadow: '0 16px 46px rgba(0,0,0,0.08)',
                                         transition: 'transform 0.22s ease, border-color 0.15s', cursor: 'default',
                                     }}
-                                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.borderColor = light.borderStrong; }}
-                                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.borderColor = light.border; }}
+                                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.borderColor = '#283618'; }}
+                                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.borderColor = '#283618'; }}
                                     >
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                                             <div style={{
                                                 display: 'inline-flex', padding: 10, borderRadius: 14,
                                                 background: light.cardAlt,
-                                                border: `1px solid ${light.border}`,
+                                                border: '1px solid #283618',
                                                 color: light.muted,
                                             }}>
-                                                {cloneElement(icon, { color: light.text })}
+                                                {cloneElement(icon, { color: '#283618' })}
                                             </div>
                                             <p style={{
                                                 fontFamily: 'var(--font-display)',

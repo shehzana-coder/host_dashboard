@@ -36,10 +36,10 @@ export default function FAQ() {
             <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
                 <div style={{ textAlign: 'center', marginBottom: 56 }}>
                     <Reveal>
-                        <span className="eyebrow" style={{ color: '#000000', background: 'rgba(0,0,0,0.06)', borderColor: 'rgba(0,0,0,0.16)' }}>
+                        <span className="eyebrow" style={{ color: '#14213d', background: 'rgba(0,0,0,0.06)', borderColor: 'rgba(0,0,0,0.16)' }}>
                             FAQs
                         </span>
-                        <h2 className="section-title" style={{ fontFamily: 'var(--font-display)', color: '#000000' }}>Frequently asked questions.</h2>
+                        <h2 className="section-title" style={{ fontFamily: 'var(--font-display)', color: '#14213d' }}>Frequently asked questions.</h2>
                     </Reveal>
                 </div>
 
@@ -49,36 +49,36 @@ export default function FAQ() {
                         return (
                             <Reveal key={i} delay={i * 0.04}>
                                 <div style={{
-                                    background: C.white,
-                                    border: `1px solid ${isOpen ? C.borderDark : C.border}`,
+                                    background: '#14213d',
+                                    border: `1px solid rgb(206,206,206)`,
                                     borderRadius: 14, overflow: 'hidden',
-                                    transition: 'border-color 0.2s',
+                                    transition: 'border-color 0.2s, background 0.2s',
                                 }}>
                                     <button
                                         onClick={() => setOpen(isOpen ? null : i)}
                                         style={{
                                             width: '100%', padding: '20px 24px',
                                             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                                            background: isOpen ? C.surfaceAlt : C.white,
+                                            background: '#14213d',
                                             border: 'none', cursor: 'pointer', textAlign: 'left',
                                             transition: 'background 0.2s',
                                         }}
                                     >
                                         <span style={{
                                             fontSize: 15, fontWeight: 600,
-                                            color: isOpen ? C.black : C.textPrimary,
+                                            color: 'rgb(206,206,206)',
                                             paddingRight: 20, letterSpacing: '-0.01em',
                                             transition: 'color 0.2s',
                                         }}>
                                             {q}
                                         </span>
                                         <ChevronDown
-                                            size={17} color={isOpen ? C.black : C.textMuted}
+                                            size={17} color={'rgb(206,206,206)'}
                                             style={{ flexShrink: 0, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.25s' }}
                                         />
                                     </button>
                                     <div style={{ maxHeight: isOpen ? 200 : 0, overflow: 'hidden', transition: 'max-height 0.3s ease' }}>
-                                        <p style={{ fontSize: 14.5, color: C.textSecond, lineHeight: 1.78, margin: 0, padding: '0 7px 22px' }}>
+                                        <p style={{ fontSize: 14.5, color: '#14213d', lineHeight: 1.78, margin: 0, padding: '0 7px 22px', background: 'rgb(206,206,206)', borderTop: '1px solid rgb(206,206,206)' }}>
                                             {a}
                                         </p>
                                     </div>

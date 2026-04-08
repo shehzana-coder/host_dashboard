@@ -35,7 +35,7 @@ export default function SocialProof() {
 
 
     return (
-        <section style={{ background: light.bg, color: light.text, padding: '64px 0' }}>
+        <section style={{ background: '#ffffff', color: light.text, padding: '64px 0' }}>
             <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
                 <Reveal>
                     <p style={{
@@ -72,7 +72,7 @@ export default function SocialProof() {
                             <div key={label} style={{
                                 textAlign: 'center', 
                                 padding: '36px 32px',
-                                background: 'rgb(206,206,206)',
+                                background: '#343a40',
                                 borderRadius: 18,
                                 boxShadow: '0 16px 46px rgba(0,0,0,0.08)',
                                 border: `1px solid ${light.border}`,
@@ -86,13 +86,13 @@ export default function SocialProof() {
                                     fontFamily: 'var(--font-display)',
                                     fontSize: 'clamp(28px, 4vw, 42px)',
                                     fontWeight: 800, 
-                                    color: light.text,
+                                    color: "white",
                                     letterSpacing: '-0.04em', margin: '0 0 12px', lineHeight: 1,
                                 }}>
                                     {value}
                                 </p>
-                                <p style={{ fontSize: 14, color: light.muted, fontWeight: 500, lineHeight: 1.55, margin: '0 0 8px' }}>{label}</p>
-                                <p style={{ fontSize: 11, fontWeight: 700, color: light.subtle, textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0 }}>{sub}</p>
+                                <p style={{ fontSize: 14, color: "white", fontWeight: 500, lineHeight: 1.55, margin: '0 0 8px' }}>{label}</p>
+                                <p style={{ fontSize: 11, fontWeight: 700, color: "white", textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0 }}>{sub}</p>
                             </div>
                         ))}
                     </div>

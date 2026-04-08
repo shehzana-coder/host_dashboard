@@ -93,7 +93,7 @@ export default function PricingPage() {
                     filter: 'invert(1)',
                 }} />
                 <div style={{ maxWidth: 860, margin: '0 auto', padding: '0 24px', position: 'relative' }}>
-                    <span className="eyebrow" style={{ marginBottom: 18 }}>Pay as you go</span>
+                    <span className="eyebrow" style={{ marginBottom: 18, background: '#14213d', border: '1px solid #14213d', color: 'rgb(206,206,206)' }}>Pay as you go</span>
                     <h1 style={{
                         fontFamily: 'var(--font-display)',
                         fontSize: 'clamp(25px, 4.5vw, 41px)', fontWeight: 700,

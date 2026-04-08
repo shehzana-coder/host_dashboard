@@ -106,7 +106,7 @@ const checkItems = [
 
 export default function SolutionOverview() {
     return (
-        <section style={{ background: LIGHT.bg, color: LIGHT.text, padding: '120px 0', position: 'relative', overflow: 'hidden' }}>
+        <section style={{ background: LIGHT.bg, color: LIGHT.text, padding: '60px 0', position: 'relative', overflow: 'hidden' }}>
             <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
                 <div className="zigzag-grid reverse">
                     {/* Left: image */}

@@ -698,8 +698,8 @@ export default function FeaturesPage() {
             </section>
 
             {/* ── 4. RAG ENGINE ────────────────────────────────────────────────────── */}
-            <Section bg={C.surface} id="rag">
-                <div className="rag-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 1fr) minmax(260px, 1fr)', gap: 56, alignItems: 'center' }}>
+            <Section bg="#14213d" id="rag">
+                <div className="rag-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 1fr) minmax(260px, 1fr)', gap: 56, alignItems: 'center', color: 'rgb(206,206,206)' }}>
                     <Reveal>
                         <div style={{ maxWidth: 480, width: '100%' }}>
                             <img
@@ -722,11 +722,11 @@ export default function FeaturesPage() {
                                 fontFamily: 'var(--font-display)',
                                 fontSize: 'clamp(17px, 2.8vw, 27px)',
                                 fontWeight: 700, letterSpacing: '0px',
-                                color: C.textPrimary, margin: '0 0 14px', lineHeight: 1.2,
+                                color: 'rgb(206,206,206)', margin: '0 0 14px', lineHeight: 1.2,
                             }}>
                                 Answers grounded in your content.
                             </h2>
-                            <p style={{ fontSize: 15, color: C.textSecond, lineHeight: 1.75, margin: 0 }}>
+                            <p style={{ fontSize: 15, color: 'rgb(206,206,206)', lineHeight: 1.75, margin: 0 }}>
                                 The system retrieves the most relevant passages from your documents or site,
                                 then builds responses strictly from those sources. This keeps answers accurate,
                                 consistent, and easy to trust.
@@ -976,14 +976,14 @@ export default function FeaturesPage() {
                         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
                             <button style={{
                                 display: 'inline-flex', alignItems: 'center', gap: 8,
-                                padding: '13px 28px', background: C.white, color: C.textPrimary,
-                                border: `1px solid ${C.black}`, borderRadius: 10, fontSize: 14, fontWeight: 600,
+                                padding: '13px 28px', background: '#14213d', color: 'rgb(206,206,206)',
+                                border: '1px solid #14213d', borderRadius: 10, fontSize: 14, fontWeight: 600,
                                 cursor: 'pointer', fontFamily: 'var(--font-body)',
                                 boxShadow: '0 1px 3px rgba(0,0,0,0.25)',
                                 transition: 'background 0.14s, transform 0.14s',
                             }}
-                                onMouseEnter={e => { e.currentTarget.style.background = C.surface; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                                onMouseLeave={e => { e.currentTarget.style.background = C.white; e.currentTarget.style.transform = 'translateY(0)'; }}
+                                onMouseEnter={e => { e.currentTarget.style.background = '#1f2c55'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+                                onMouseLeave={e => { e.currentTarget.style.background = '#14213d'; e.currentTarget.style.transform = 'translateY(0)'; }}
                             >
                                 Start Free Trial <ArrowRight size={15} />
                             </button>

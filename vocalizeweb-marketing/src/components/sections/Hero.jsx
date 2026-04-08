@@ -1,9 +1,9 @@
-// src/components/sections/Hero.jsx
+﻿// src/components/sections/Hero.jsx
 import { useState, useEffect } from 'react';
 import { Mic, ChevronRight, ArrowRight, Play, CheckCircle, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { C } from '../../styles/tokens';
-import bgImage from '../../assets/images/backgroundimage.jpg';
+import bgImage from '../../assets/images/heropagebackground.jpeg';
 
 const TypewriterWord = ({ words }) => {
     const [idx, setIdx] = useState(0);
@@ -28,11 +28,11 @@ const TypewriterWord = ({ words }) => {
     }, [displayed, deleting, idx, words]);
 
     return (
-        <span style={{ color: C.textPrimary }}>
+        <span style={{ color: '#ffffff' }}>
             {displayed}
             <span style={{
                 display: 'inline-block', width: 3, height: '0.8em',
-                background: C.textPrimary, marginLeft: 3, verticalAlign: 'middle',
+                background: '#ffffff', marginLeft: 3, verticalAlign: 'middle',
                 animation: 'blink 1s ease-in-out infinite',
             }} />
             <style>{`@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}`}</style>
@@ -171,75 +171,42 @@ export default function Hero() {
         <section style={{
             padding: '100px 0 96px',
             position: 'relative', overflow: 'hidden',
+            backgroundColor: '#ffffff',
             backgroundImage: `url(${bgImage})`,
-            backgroundSize: 'cover',
+            backgroundSize: '100% auto',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
         }}>
-            {/* Background overlay for readability */}
             <div style={{
                 position: 'absolute', inset: 0,
-                background: 'rgba(0,0,0,0.4)',
+                background: 'rgba(0,138,255,0.90)',
                 pointerEvents: 'none',
                 zIndex: 0,
             }} />
 
-            {/* Dot grid */}
-            <div style={{
-                position: 'absolute', inset: 0,
-                backgroundImage: 'radial-gradient(circle, rgba(206,206,206,0.14) 1px, transparent 1px)',
-                backgroundSize: '28px 28px', opacity: 0.24, pointerEvents: 'none',
-            }} />
-            {/* Noise texture */}
-            <div style={{
-                position: 'absolute', inset: 0,
-                backgroundImage: "url('/textures/noise.svg')",
-                backgroundRepeat: 'repeat',
-                backgroundSize: '240px 240px',
-                opacity: 0.06,
-                pointerEvents: 'none',
-                filter: 'invert(1)',
-            }} />
-            {/* Glow orbs */}
-            <div style={{ position: 'absolute', top: -140, right: -140, width: 700, height: 700, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(206,206,206,0.07) 0%, transparent 68%)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: -100, left: -80, width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(206,206,206,0.04) 0%, transparent 68%)', pointerEvents: 'none' }} />
+            {/* Simple white background; ornamental layers reduced for clarity */}
 
             <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 560px', gap: 56, alignItems: 'center' }}>
 
                     {/* Left */}
                     <div style={{ animation: 'fadeInUp 0.7s ease both' }}>
-                        {/* Chip */}
-                        <div style={{
-                            display: 'inline-flex', alignItems: 'center', gap: 8,
-                            padding: '5px 14px 5px 6px',
-                            background: '#000000', border: '1px solid #000000',
-                            borderRadius: 999, marginBottom: 28,
-                        }}>
-                            <span style={{
-                                fontSize: 10, fontWeight: 800, color: 'rgb(206,206,206)',
-                                background: '#000000', border: '1px solid rgba(206,206,206,0.4)',
-                                borderRadius: 999, padding: '2px 7px',
-                                textTransform: 'uppercase', letterSpacing: '0.07em',
-                            }}>New</span>
-                            <span style={{ fontSize: 12.5, color: 'rgb(206,206,206)', fontWeight: 600 }}>Analytics Dashboard now live</span>
-                            <ChevronRight size={12} color="rgb(206,206,206)" />
-                        </div>
-
                         <h1 style={{
                             fontFamily: 'var(--font-display)',
                             fontSize: 'clamp(25px, 4.5vw, 41px)',
                             fontWeight: 700, letterSpacing: '-0.04em',
-                            color: C.textPrimary, lineHeight: 1.04,
-                            margin: '0 0 24px',
+                            color: '#ffffff', lineHeight: 1.04,
+                            margin: '0 0 20px',
                         }}>
-                            Turn Your Website Into a{' '}
-                            <TypewriterWord words={['Voice Experience', 'Conversation', 'Living Assistant', '2-Way Dialogue']} />
+                            Turn Your Website Into a<br />
+                            <span style={{ display: 'inline-block', color: '#ffffff' }}>
+                                <TypewriterWord words={['Voice Experience', 'Conversation', 'Living Assistant', '2-Way Dialogue']} />
+                            </span>
                         </h1>
 
                         <p style={{
-                            fontSize: 18, color: C.textSecond, lineHeight: 1.75,
-                            maxWidth: 520, margin: '0 0 36px',
+                            fontSize: 18, color: '#ffffff', lineHeight: 1.75,
+                            maxWidth: 520, margin: '0 0 32px',
                             fontWeight: 400, letterSpacing: '-0.005em',
                         }}>
                             AI-powered voice assistant that understands, responds, and navigates your website — in real-time. No coding required.
@@ -248,35 +215,35 @@ export default function Hero() {
                         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 34 }}>
                             <Link to="/signup" className="btn btn-primary" style={{
                                 display: 'inline-flex', alignItems: 'center', gap: 9,
-                                padding: '14px 26px', background: C.black, color: C.white,
-                                border: `1px solid ${C.black}`, borderRadius: 12, fontSize: 15, fontWeight: 600,
+                                padding: '14px 26px', background: '#ffffff', color: '#008aff',
+                                border: `1px solid #0466c8`, borderRadius: 12, fontSize: 15, fontWeight: 600,
                                 cursor: 'pointer', textDecoration: 'none', fontFamily: 'var(--font-body)',
                                 boxShadow: '0 2px 10px rgba(0,0,0,0.08)',
                                 transition: 'all 0.16s ease', letterSpacing: '-0.01em',
                             }}
-                                onMouseEnter={e => { e.currentTarget.style.background = C.black; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)'; }}
-                                onMouseLeave={e => { e.currentTarget.style.background = C.black; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)'; }}
+                                onMouseEnter={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 138, 255,0.12)'; }}
+                                onMouseLeave={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)'; }}
                             >
                                 Start Free Trial — 14 Days <ArrowRight size={16} />
                             </Link>
 
                             <Link to="/demo" style={{
                                 display: 'inline-flex', alignItems: 'center', gap: 9,
-                                padding: '13px 22px', background: C.white, color: C.textPrimary,
-                                border: `1px solid ${C.black}`, borderRadius: 12,
+                                padding: '13px 22px', background: 'transparent', color: '#ffffff',
+                                border: `1px solid #ffffff`, borderRadius: 12,
                                 fontSize: 15, fontWeight: 500, cursor: 'pointer',
                                 textDecoration: 'none', fontFamily: 'var(--font-body)',
                                 transition: 'all 0.16s ease', letterSpacing: '-0.01em',
                             }}
-                                onMouseEnter={e => { e.currentTarget.style.background = C.surface; e.currentTarget.style.borderColor = C.blackDeep; }}
-                                onMouseLeave={e => { e.currentTarget.style.background = C.white; e.currentTarget.style.borderColor = C.black; }}
+                                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; e.currentTarget.style.borderColor = '#ffffff'; }}
+                                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = '#ffffff'; }}
                             >
                                 <div style={{
                                     width: 28, height: 28, borderRadius: '50%',
-                                    background: C.surfaceAlt, border: `1px solid ${C.border}`,
+                                    background: 'rgba(255,255,255,0.12)', border: `1px solid #ffffff`,
                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 }}>
-                                    <Play size={10} color={C.textPrimary} fill={C.textPrimary} style={{ marginLeft: 1 }} />
+                                    <Play size={10} color={'#ffffff'} fill={'#ffffff'} style={{ marginLeft: 1 }} />
                                 </div>
                                 Watch 2-Min Demo
                             </Link>
@@ -285,8 +252,8 @@ export default function Hero() {
                         {/* Trust badges */}
                         <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>
                             {['No credit card required', 'Setup in 5 minutes', 'Cancel anytime'].map(t => (
-                                <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: C.textMuted }}>
-                                    <CheckCircle size={13} color={C.black} />
+                                <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: '#ffffff' }}>
+                                    <CheckCircle size={13} color={'#ffffff'} />
                                     {t}
                                 </div>
                             ))}

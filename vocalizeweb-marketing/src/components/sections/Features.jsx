@@ -35,7 +35,7 @@ export default function Features() {
 
     return (
         <section style={{
-            background: C.surface,
+            background: '#14213d',
             backgroundImage: `url(${newbackgroundimage3})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center bottom',
@@ -47,10 +47,11 @@ export default function Features() {
             <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}>
                 <div style={{ textAlign: 'center', marginBottom: 60 }}>
                     <Reveal>
-                        <span className="eyebrow" style={{ background: '#000000', border: '1px solid #000000', color: 'rgb(206,206,206)' }}>Features</span>
+                        <span className="eyebrow" style={{ background: 'rgb(206,206,206)', border: '1px solid rgb(206,206,206)', color: '#14213d' }}>Features</span>
                         <h2 className="section-title" style={{
                             fontFamily: 'var(--font-display)',
-                            letterSpacing: '-0.04em'
+                            letterSpacing: '-0.04em',
+                            color: 'rgb(206,206,206)'
                         }}>Everything you need in one platform.</h2>
                     </Reveal>
                 </div>
@@ -60,12 +61,12 @@ export default function Features() {
                         <Reveal key={title} delay={i * 0.07}>
                             <div
                                 style={{
-                                    padding: '32px 28px', background: C.white,
-                                    border: `1px solid ${hovered === i ? C.borderDark : C.border}`,
+                                    padding: '32px 28px', background: '#14213d',
+                                    border: `1px solid ${hovered === i ? 'rgb(206,206,206)' : 'rgba(206,206,206,0.7)'}`,
                                     borderRadius: 18, height: '100%',
                                     display: 'flex', flexDirection: 'column', gap: 14,
                                     transform: hovered === i ? 'translateY(-3px)' : 'translateY(0)',
-                                    boxShadow: hovered === i ? '0 18px 48px rgba(0,0,0,0.08)' : 'none',
+                                    boxShadow: hovered === i ? '0 18px 48px rgba(0,0,0,0.12)' : 'none',
                                     transition: 'all 0.22s ease',
                                     cursor: 'default',
                                 }}
@@ -74,25 +75,25 @@ export default function Features() {
                             >
                                 <div style={{
                                     display: 'inline-flex', padding: 12, borderRadius: 13,
-                                    background: hovered === i ? C.surfaceAlt : C.surface,
-                                    border: `1px solid ${hovered === i ? C.borderDark : C.border}`,
-                                    color: C.grey700, width: 'fit-content',
+                                    background: hovered === i ? 'rgba(206,206,206,0.12)' : 'rgba(206,206,206,0.08)',
+                                    border: `1px solid ${hovered === i ? 'rgb(206,206,206)' : 'rgba(206,206,206,0.7)'}`,
+                                    color: 'rgb(206,206,206)', width: 'fit-content',
                                     transition: 'all 0.22s ease',
                                 }}>
                                     {icon}
                                 </div>
                                 <h3 style={{
                                     fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700,
-                                    color: C.textPrimary, letterSpacing: '-0.04em', margin: 0,
+                                    color: 'rgb(206,206,206)', letterSpacing: '-0.04em', margin: 0,
                                 }}>
                                     {title}
                                 </h3>
-                                <p style={{ fontSize: 14, color: C.textSecond, lineHeight: 1.72, margin: 0, flex: 1 }}>
+                                <p style={{ fontSize: 14, color: 'rgb(206,206,206)', lineHeight: 1.72, margin: 0, flex: 1 }}>
                                     {desc}
                                 </p>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                                    <span style={{ fontSize: 13, color: C.grey700, fontWeight: 600 }}>Learn More</span>
-                                    <ChevronRight size={13} color={C.grey700} />
+                                    <span style={{ fontSize: 13, color: 'rgb(206,206,206)', fontWeight: 600 }}>Learn More</span>
+                                    <ChevronRight size={13} color={'rgb(206,206,206)'} />
                                 </div>
                             </div>
                         </Reveal>
@@ -103,14 +104,14 @@ export default function Features() {
                     <div style={{ textAlign: 'center', marginTop: 40 }}>
                         <Link to="/features" style={{
                             display: 'inline-flex', alignItems: 'center', gap: 7,
-                            padding: '11px 22px', background: C.white, color: C.textPrimary,
-                            border: `1px solid ${C.black}`, borderRadius: 11,
+                            padding: '11px 22px', background: '#14213d', color: 'rgb(206,206,206)',
+                            border: '1px solid rgb(206,206,206)', borderRadius: 11,
                             fontSize: 14, fontWeight: 600, cursor: 'pointer',
                             textDecoration: 'none', fontFamily: 'var(--font-body)',
                             transition: 'background 0.15s',
                         }}
-                            onMouseEnter={e => e.currentTarget.style.background = C.surface}
-                            onMouseLeave={e => e.currentTarget.style.background = C.white}
+                            onMouseEnter={e => e.currentTarget.style.background = '#1f2c55'}
+                            onMouseLeave={e => e.currentTarget.style.background = '#14213d'}
                         >
                             View Complete Feature List <ArrowRight size={14} />
                         </Link>

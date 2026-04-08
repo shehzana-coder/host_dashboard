@@ -27,45 +27,45 @@ export default function Integration() {
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 72, alignItems: 'center' }}>
                         {/* Left */}
                         <div>
-                            <span className="eyebrow" style={{ color: '#000000', background: 'rgba(0,0,0,0.06)', borderColor: 'rgba(0,0,0,0.16)' }}>
+                            <span className="eyebrow" style={{ color: '#14213d', background: 'rgba(0,0,0,0.06)', borderColor: 'rgba(0,0,0,0.16)' }}>
                                 Integration
                             </span>
                             <h2 style={{
                                 fontFamily: 'var(--font-display)',
                                 fontSize: 'clamp(19px, 3.2vw, 29px)',
                                 fontWeight: 700, letterSpacing: '-0.04em',
-                                color: '#000000', margin: '0 0 18px', lineHeight: 1.15,
+                                color: '#14213d', margin: '0 0 18px', lineHeight: 1.15,
                             }}>
                                 As simple as adding one line of code.
                             </h2>
-                            <p style={{ fontSize: 15.5, color: 'rgba(0,0,0,0.78)', lineHeight: 1.78, margin: '0 0 28px' }}>
+                            <p style={{ fontSize: 15.5, color: '#14213d', lineHeight: 1.78, margin: '0 0 28px' }}>
                                 Works on WordPress, React, Next.js, HTML, Wix, Squarespace, Webflow, and any other platform. No developer required.
                             </p>
                             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                                 {['WordPress', 'React', 'Next.js', 'HTML', 'Vue', 'Webflow'].map(p => (
                                     <span key={p} style={{
                                         padding: '5px 12px',
-                                        background: C.white, border: `1px solid ${C.border}`,
+                                        background: '#14213d', border: '1px solid rgb(206,206,206)',
                                         borderRadius: 9, fontSize: 12.5, fontWeight: 500, color: 'rgb(206,206,206)',
                                         display: 'flex', alignItems: 'center', gap: 5,
                                     }}>
-                                        <CheckCircle size={11} color={C.black} /> {p}
+                                        <CheckCircle size={11} color={'rgb(206,206,206)'} /> {p}
                                     </span>
                                 ))}
                             </div>
                         </div>
 
                         {/* Code snippet */}
-                        <div style={{ background: C.surfaceAlt, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: '0 12px 40px rgba(0,0,0,0.08)' }}>
-                            <div style={{ padding: '12px 18px', borderBottom: `1px solid ${C.border}`, display: 'flex', gap: 7, alignItems: 'center', background: C.surface }}>
-                                {['rgb(206,206,206)', 'rgb(206,206,206)', 'rgb(206,206,206)'].map((c, i) => (
+                        <div style={{ background: '#f0f0f0', border: '1px solid rgb(206,206,206)', borderRadius: 16, overflow: 'hidden', boxShadow: '0 12px 40px rgba(0,0,0,0.08)' }}>
+                            <div style={{ padding: '12px 18px', borderBottom: '1px solid rgb(206,206,206)', display: 'flex', gap: 7, alignItems: 'center', background: 'rgb(206,206,206)' }}>
+                                {['#14213d', 'rgb(206,206,206)', 'rgb(206,206,206)'].map((c, i) => (
                                     <div key={`${c}-${i}`} style={{ width: 11, height: 11, borderRadius: '50%', background: c }} />
                                 ))}
-                                <span style={{ fontSize: 11.5, color: 'rgb(206,206,206)', fontFamily: 'var(--font-mono)', marginLeft: 8 }}>
+                                <span style={{ fontSize: 11.5, color: '#14213d', fontFamily: 'var(--font-mono)', marginLeft: 8 }}>
                                     index.html
                                 </span>
                             </div>
-                            <div style={{ padding: '22px 24px', fontFamily: 'var(--font-mono)', fontSize: 13, lineHeight: 2.1 }}>
+                            <div style={{ padding: '22px 24px', fontFamily: 'var(--font-mono)', fontSize: 13, lineHeight: 2.1, background: '#14213d' }}>
                                 <div><span style={{ color: 'rgb(206,206,206)' }}>&lt;!-- Paste before &lt;/body&gt; --&gt;</span></div>
                                 <div>
                                     <span style={{ color: 'rgb(206,206,206)' }}>&lt;script</span>

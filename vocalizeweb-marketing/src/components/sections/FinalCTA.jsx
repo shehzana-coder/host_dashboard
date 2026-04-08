@@ -35,9 +35,9 @@ export default function FinalCTA() {
                         <span style={{
                             display: 'inline-flex', alignItems: 'center', gap: 6,
                             fontSize: 11.5, fontWeight: 700, letterSpacing: '0.08em',
-                            textTransform: 'uppercase', color: '#000000',
-                            background: 'rgba(0,0,0,0.06)',
-                            border: '1px solid rgba(0,0,0,0.16)',
+                            textTransform: 'uppercase', color: '#14213d',
+                            background: 'rgba(20,33,61,0.08)',
+                            border: '1px solid rgba(80, 80, 80, 0.6)',
                             borderRadius: 999, padding: '4px 14px', marginBottom: 28,
                         }}>
                             Get Started Today
@@ -46,39 +46,39 @@ export default function FinalCTA() {
                             fontFamily: 'var(--font-display)',
                             fontSize: 'clamp(25px, 4.5vw, 43px)',
                             fontWeight: 700, letterSpacing: '-0.04em',
-                            color: '#000000', lineHeight: 1.1, margin: '0 0 20px',
+                            color: '#14213d', lineHeight: 1.1, margin: '0 0 20px',
                         }}>
                             Ready to transform<br />your website?
                         </h2>
-                        <p style={{ fontSize: 17, color: 'rgba(0,0,0,0.75)', lineHeight: 1.78, margin: '0 0 44px' }}>
+                        <p style={{ fontSize: 17, color: '#14213d', lineHeight: 1.78, margin: '0 0 44px' }}>
                             Join universities and enterprises making their websites accessible to everyone. Setup takes 5 minutes. No credit card required.
                         </p>
 
                         <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 36 }}>
                             <Link to="/signup" style={{
                                 display: 'inline-flex', alignItems: 'center', gap: 9,
-                                padding: '15px 28px', background: '#000000', color: 'rgb(206,206,206)',
-                                border: '1px solid #000000',
+                                padding: '15px 28px', background: '#14213d', color: 'rgb(206,206,206)',
+                                border: '1px solid #14213d',
                                 borderRadius: 13, fontSize: 15.5, fontWeight: 600,
                                 cursor: 'pointer', textDecoration: 'none', fontFamily: 'var(--font-body)',
                                 boxShadow: '0 4px 24px rgba(0,0,0,0.08)',
                                 transition: 'all 0.16s ease', letterSpacing: '-0.01em',
                             }}
-                                onMouseEnter={e => { e.currentTarget.style.background = '#111111'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)'; }}
-                                onMouseLeave={e => { e.currentTarget.style.background = '#000000'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 24px rgba(0,0,0,0.08)'; }}
+                                onMouseEnter={e => { e.currentTarget.style.background = '#1f2c55'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)'; }}
+                                onMouseLeave={e => { e.currentTarget.style.background = '#14213d'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 24px rgba(0,0,0,0.08)'; }}
                             >
                                 Start Free Trial - No Credit Card <ArrowRight size={16} />
                             </Link>
                             <Link to="/demo" style={{
                                 display: 'inline-flex', alignItems: 'center', gap: 9,
                                 padding: '14px 24px',
-                                background: 'transparent', color: '#000000',
-                                border: '1px solid rgba(0,0,0,0.3)',
+                                background: 'transparent', color: '#14213d',
+                                border: '1px solid rgba(87, 87, 87, 0.6)',
                                 borderRadius: 13, fontSize: 15, fontWeight: 500,
                                 cursor: 'pointer', textDecoration: 'none', fontFamily: 'var(--font-body)',
                                 transition: 'all 0.16s ease', letterSpacing: '-0.01em',
                             }}
-                                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,0,0,0.06)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+                                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(20,33,61,0.08)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
                                 onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = 'translateY(0)'; }}
                             >
                                 Schedule a Demo
@@ -87,8 +87,8 @@ export default function FinalCTA() {
 
                         <div style={{ display: 'flex', justifyContent: 'center', gap: 28, flexWrap: 'wrap' }}>
                             {['Setup in 5 minutes', 'No technical knowledge needed', '14-day free trial', 'Cancel anytime'].map(t => (
-                                <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'rgba(0,0,0,0.7)' }}>
-                                    <CheckCircle size={13} color="#000000" />
+                                <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: '#14213d' }}>
+                                    <CheckCircle size={13} color="#14213d" />
                                     {t}
                                 </div>
                             ))}

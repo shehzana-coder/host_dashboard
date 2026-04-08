@@ -1,4 +1,4 @@
-// src/components/sections/Testimonials.jsx
+﻿// src/components/sections/Testimonials.jsx
 import { useRef, useState, useEffect } from 'react';
 import { Quote } from 'lucide-react';
 import { C } from '../../styles/tokens';
@@ -23,17 +23,17 @@ const testimonials = [
     {
         quote: "VocalizeWeb reduced our admissions support tickets by 40%. Students love the voice feature — it's faster than searching through pages.",
         name: 'Dr. Ahmed Khan', role: 'Director of Admissions, Namal University', initials: 'AK',
-        color: '#CECECE',
+        color: '#14213d',
     },
     {
         quote: "Setup took literally 5 minutes. The analytics help us understand what information students actually need most.",
         name: 'Sarah Williams', role: 'IT Manager, TechCorp', initials: 'SW',
-        color: '#111827',
+        color: '#14213d',
     },
     {
         quote: "Our elderly visitors particularly appreciate the voice feature. It's made our website truly accessible for the first time.",
         name: 'James Chen', role: 'Accessibility Coordinator, City Hospital', initials: 'JC',
-        color: '#CECECE',
+        color: '#14213d',
     },
 ];
 
@@ -84,14 +84,14 @@ export default function Testimonials() {
 
     return (
         <section style={{
-            background: C.surface,
+            background: '#14213d',
             padding: '120px 0',
         }}>
             <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
                 <div style={{ textAlign: 'center', marginBottom: 60 }}>
                     <Reveal>
-                        <span className="eyebrow" style={{ background: '#000000', border: '1px solid #000000', color: 'rgb(206,206,206)' }}>Testimonials</span>
-                        <h2 className="section-title" style={{ fontFamily: 'var(--font-display)' }}>What our clients say.</h2>
+                        <span className="eyebrow" style={{ background: '#14213d', border: '1px solid #d3d3d3', color: 'rgb(206,206,206)' }}>Testimonials</span>
+                        <h2 className="section-title" style={{ fontFamily: 'var(--font-display)', color: C.textPrimary }}>What our clients say.</h2>
                     </Reveal>
                 </div>
 
@@ -99,29 +99,29 @@ export default function Testimonials() {
                     <div style={{ maxWidth: 760, margin: '0 auto' }}>
                         {/* Main card */}
                         <div style={{
-                            padding: '56px 52px', background: C.white,
-                            border: `1px solid ${C.border}`,
+                            padding: '56px 52px', background: '#14213d',
+                            border: `1px solid rgb(206,206,206)`,
                             borderRadius: 24, textAlign: 'center',
                             position: 'relative',
-                            boxShadow: '0 8px 32px rgba(0,0,0,0.05)',
+                            boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
                         }}>
                             {/* Quote icon */}
                             <div style={{
                                 position: 'absolute', top: -20, left: '50%', transform: 'translateX(-50%)',
                                 width: 40, height: 40, borderRadius: '50%',
-                                background: t.color,
+                                background: 'rgb(206,206,206)',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                boxShadow: `0 4px 16px ${t.color}55`,
+                                boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
                                 transition: 'background 0.5s, box-shadow 0.5s',
                             }}>
-                                <Quote size={16} color={chipFg} />
+                                <Quote size={16} color="#14213d" />
                             </div>
 
                             <p style={{
                                 fontFamily: 'var(--font-display)',
                                 fontSize: 'clamp(14px, 2.2vw, 18px)',
                                 fontStyle: 'italic', fontWeight: 400,
-                                color: C.textPrimary, lineHeight: 1.68,
+                                color: 'rgb(206,206,206)', lineHeight: 1.68,
                                 margin: '0 0 32px', letterSpacing: '-0.01em',
                             }}>
                                 "{t.quote}"
@@ -130,17 +130,17 @@ export default function Testimonials() {
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
                                 <div style={{
                                     width: 48, height: 48, borderRadius: '50%',
-                                    background: t.color,
+                                    background: 'rgb(206,206,206)',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                                     marginBottom: 10, transition: 'background 0.5s',
                                     boxShadow: `0 4px 14px ${t.color}40`,
                                 }}>
-                                    <span style={{ fontSize: 15, fontWeight: 800, color: chipFg, fontFamily: 'var(--font-display)' }}>
+                                    <span style={{ fontSize: 15, fontWeight: 800, color: '#14213d', fontFamily: 'var(--font-display)' }}>
                                         {t.initials}
                                     </span>
                                 </div>
-                                <p style={{ fontSize: 14.5, fontWeight: 700, color: C.textPrimary, margin: 0, letterSpacing: '-0.01em' }}>{t.name}</p>
-                                <p style={{ fontSize: 13, color: C.textMuted, margin: 0 }}>{t.role}</p>
+                                <p style={{ fontSize: 14.5, fontWeight: 700, color: 'rgb(206,206,206)', margin: 0, letterSpacing: '-0.01em' }}>{t.name}</p>
+                                <p style={{ fontSize: 13, color: 'rgb(206,206,206)', margin: 0 }}>{t.role}</p>
                             </div>
                         </div>
 
@@ -149,7 +149,7 @@ export default function Testimonials() {
                             {testimonials.map((_, i) => (
                                 <button key={i} onClick={() => setIdx(i)} style={{
                                     width: i === idx ? 26 : 8, height: 8, borderRadius: 999,
-                                    background: i === idx ? C.black : C.border,
+                                    background: i === idx ? '#14213d' : 'rgb(206,206,206)',
                                     border: 'none', cursor: 'pointer', padding: 0,
                                     transition: 'all 0.3s ease',
                                 }} aria-label={`Testimonial ${i + 1}`} />

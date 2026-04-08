@@ -45,11 +45,11 @@ export default function PricingTeaser() {
     const [hovered, setHovered] = useState(null);
     const LIGHT = {
         bg: 'rgb(206,206,206)',
-        text: '#000000',
-        muted: 'rgba(0,0,0,0.78)',
-        subtle: 'rgba(0,0,0,0.62)',
-        border: 'rgba(0,0,0,0.18)',
-        borderStrong: 'rgba(0,0,0,0.32)',
+        text: '#14213d',
+        muted: 'rgba(206,206,206,0.78)',
+        subtle: 'rgba(206,206,206,0.62)',
+        border: 'rgba(206,206,206,0.18)',
+        borderStrong: 'rgba(206,206,206,0.32)',
         surface: 'rgba(255,255,255,0.55)',
     };
 
@@ -58,7 +58,7 @@ export default function PricingTeaser() {
             <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
                 <div style={{ textAlign: 'center', marginBottom: 60 }}>
                     <Reveal>
-                        <span className="eyebrow" style={{ background: LIGHT.bg, border: '1px solid rgba(0,0,0,0.2)', color: '#000000' }}>
+                        <span className="eyebrow" style={{ background: LIGHT.bg, border: '1px solid rgb(163, 163, 163)', color: '#14213d' }}>
                             Pricing
                         </span>
                         <h2 className="section-title" style={{ fontFamily: 'var(--font-display)', color: LIGHT.text }}>
@@ -76,11 +76,11 @@ export default function PricingTeaser() {
                             <div
                                 style={{
                                     padding: highlight ? '40px 30px' : '34px 30px',
-                                    background: highlight ? C.black : C.white,
-                                    border: `1px solid ${highlight ? 'transparent' : 'rgba(206,206,206,0.2)'}`,
+                                    background: highlight ? '#14213d' : 'rgb(206,206,206)',
+                                    border: `1px solid ${highlight ? 'rgb(206,206,206)' : '#14213d'}`,
                                     borderRadius: 22, height: '100%',
                                     display: 'flex', flexDirection: 'column', position: 'relative',
-                                    boxShadow: highlight ? '0 20px 60px rgba(0,0,0,0.18)' : (hovered === i ? '0 8px 32px rgba(0,0,0,0.07)' : 'none'),
+                                    boxShadow: highlight ? '0 20px 60px rgba(20,33,61,0.18)' : (hovered === i ? '0 8px 32px rgba(20,33,61,0.07)' : 'none'),
                                     transform: hovered === i ? 'translateY(-3px)' : 'translateY(0)',
                                     transition: 'all 0.22s ease',
                                 }}
@@ -90,7 +90,7 @@ export default function PricingTeaser() {
                                 {badge && (
                                     <div style={{
                                         position: 'absolute', top: -13, left: '50%', transform: 'translateX(-50%)',
-                                        background: C.white, color: C.textPrimary, border: `1px solid ${C.black}`,
+                                        background: '#14213d', color: 'rgb(206,206,206)', border: `1px solid rgb(206,206,206)`,
                                         fontSize: 10.5, fontWeight: 800, padding: '4px 14px', borderRadius: 999,
                                         textTransform: 'uppercase', letterSpacing: '0.07em',
                                         whiteSpace: 'nowrap',
@@ -101,41 +101,41 @@ export default function PricingTeaser() {
                                 <div style={{ marginBottom: 24 }}>
                                     <p style={{
                                         fontSize: 11.5, fontWeight: 700, letterSpacing: '0.09em', textTransform: 'uppercase',
-                                        color: highlight ? 'rgba(0,0,0,0.55)' : C.textMuted, margin: '0 0 10px',
+                                        color: highlight ? 'rgb(206,206,206)' : '#14213d', margin: '0 0 10px',
                                     }}>{name}</p>
                                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 8 }}>
                                         <span style={{
                                             fontFamily: 'var(--font-display)', fontSize: 44, fontWeight: 800,
-                                            color: highlight ? C.white : C.textPrimary, letterSpacing: '-0.045em',
+                                            color: highlight ? 'rgb(206,206,206)' : '#14213d', letterSpacing: '-0.045em',
                                         }}>{price}</span>
-                                        {period && <span style={{ fontSize: 14, color: highlight ? 'rgba(0,0,0,0.55)' : C.textMuted }}>{period}</span>}
+                                        {period && <span style={{ fontSize: 14, color: highlight ? 'rgb(206,206,206)' : '#14213d' }}>{period}</span>}
                                     </div>
-                                    <p style={{ fontSize: 13.5, color: highlight ? 'rgba(0,0,0,0.70)' : C.textSecond, margin: 0 }}>{desc}</p>
+                                    <p style={{ fontSize: 13.5, color: highlight ? 'rgb(206,206,206)' : '#14213d', margin: 0 }}>{desc}</p>
                                 </div>
 
                                 <div style={{ flex: 1, marginBottom: 28 }}>
                                     {features.map(f => (
-                                        <div key={f} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '7px 0', borderBottom: `1px solid ${highlight ? 'rgba(0,0,0,0.10)' : 'rgba(206,206,206,0.10)'}` }}>
-                                            <CheckCircle size={13} color={highlight ? 'rgba(0,0,0,0.70)' : C.textPrimary} strokeWidth={2.5} />
-                                            <span style={{ fontSize: 13.5, color: highlight ? 'rgba(0,0,0,0.78)' : C.textSecond }}>{f}</span>
+                                        <div key={f} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '7px 0', borderBottom: highlight ? 'none' : `1px solid rgba(206,206,206,0.10)` }}>
+                                            <CheckCircle size={13} color={highlight ? 'rgb(206,206,206)' : '#14213d'} strokeWidth={2.5} />
+                                            <span style={{ fontSize: 13.5, color: highlight ? 'rgb(206,206,206)' : '#14213d' }}>{f}</span>
                                         </div>
                                     ))}
                                 </div>
 
                                 <Link to={to} style={{
                                     display: 'block', padding: '13px 20px', textAlign: 'center',
-                                    background: highlight ? C.white : C.black,
-                                    color: highlight ? C.textPrimary : C.white,
-                                    border: `1px solid ${highlight ? C.white : C.black}`,
+                                    background: highlight ? '#14213d' : 'rgb(206,206,206)',
+                                    color: highlight ? 'rgb(206,206,206)' : '#14213d',
+                                    border: `1px solid ${highlight ? 'rgb(206,206,206)' : '#14213d'}`,
                                     borderRadius: 12, fontSize: 14.5, fontWeight: 600,
                                     cursor: 'pointer', textDecoration: 'none', fontFamily: 'var(--font-body)',
-                                    boxShadow: highlight ? '0 2px 10px rgba(0,0,0,0.08)' : 'none',
+                                    boxShadow: highlight ? '0 2px 10px rgba(20,33,61,0.08)' : 'none',
                                     transition: 'all 0.14s',
                                 }}
-                                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)'; }}
-                                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = highlight ? '0 2px 10px rgba(0,0,0,0.08)' : 'none'; }}
+                                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(20,33,61,0.08)'; }}
+                                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = highlight ? '0 2px 10px rgba(20,33,61,0.08)' : 'none'; }}
                                 >
-                                    <span style={{ color: highlight ? C.textPrimary : C.white }}>{cta}</span>
+                                    <span style={{ color: highlight ? 'rgb(206,206,206)' : '#14213d' }}>{cta}</span>
                                 </Link>
                             </div>
                         </Reveal>
@@ -146,14 +146,14 @@ export default function PricingTeaser() {
                     <div style={{ textAlign: 'center', marginTop: 32 }}>
                         <Link to="/pricing" style={{
                             display: 'inline-flex', alignItems: 'center', gap: 6,
-                            padding: '10px 20px', background: 'none', color: LIGHT.text,
-                            border: `1px solid ${LIGHT.text}`, borderRadius: 10,
+                            padding: '10px 20px', background: 'rgb(206,206,206)', color: '#14213d',
+                            border: `1px solid #4a4a4a`, borderRadius: 10,
                             fontSize: 13.5, fontWeight: 600, cursor: 'pointer',
                             textDecoration: 'none', fontFamily: 'var(--font-body)',
                             transition: 'background 0.14s',
                         }}
-                            onMouseEnter={e => e.currentTarget.style.background = LIGHT.surface}
-                            onMouseLeave={e => e.currentTarget.style.background = 'none'}
+                            onMouseEnter={e => e.currentTarget.style.background = '#d8d8d8'}
+                            onMouseLeave={e => e.currentTarget.style.background = 'rgb(206,206,206)'}
                         >
                             View Detailed Pricing & Features <ArrowRight size={13} />
                         </Link>

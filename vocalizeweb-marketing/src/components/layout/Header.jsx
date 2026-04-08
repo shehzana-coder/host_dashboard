@@ -59,15 +59,15 @@ export default function Header() {
                     }}>
                         <div style={{
                             width: 30, height: 30, borderRadius: 9,
-                            background: C.surfaceAlt,
-                            border: `1px solid ${C.border}`,
+                            background: 'rgba(255,255,255,0.08)',
+                            border: `1px solid rgba(255,255,255,0.4)`,
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             boxShadow: '0 2px 10px rgba(0,0,0,0.08)',
                         }}>
-                            <Mic size={15} color={C.black} strokeWidth={2.5} />
+                            <Mic size={15} color="#ffffff" strokeWidth={2.5} />
                         </div>
                         <span style={{
-                            fontSize: 16, fontWeight: 700, color: C.black,
+                            fontSize: 16, fontWeight: 700, color: '#ffffff',
                             letterSpacing: '-0.04em', fontFamily: 'var(--font-display)',
                         }}>
                             VocalizeWeb
@@ -83,23 +83,23 @@ export default function Header() {
                             <Link key={to} to={to} style={{
                                 padding: '6px 14px',
                                 fontSize: 14, fontWeight: 500,
-                                color: isActive(to) ? C.black : C.grey700,
+                                color: isActive(to) ? '#ffffff' : 'rgba(255,255,255,0.75)',
                                 textDecoration: 'none',
                                 borderRadius: 8,
                                 letterSpacing: '-0.01em',
                                 fontFamily: 'var(--font-body)',
-                                background: isActive(to) ? C.surfaceAlt : 'transparent',
+                                background: isActive(to) ? 'rgba(255,255,255,0.1)' : 'transparent',
                                 transition: 'color 0.14s, background 0.14s',
                             }}
                                 onMouseEnter={e => {
                                     if (!isActive(to)) {
-                                        e.currentTarget.style.color = C.black;
-                                        e.currentTarget.style.background = C.surfaceAlt;
+                                        e.currentTarget.style.color = '#ffffff';
+                                        e.currentTarget.style.background = 'rgba(255,255,255,0.08)';
                                     }
                                 }}
                                 onMouseLeave={e => {
                                     if (!isActive(to)) {
-                                        e.currentTarget.style.color = C.grey700;
+                                        e.currentTarget.style.color = 'rgba(255,255,255,0.75)';
                                         e.currentTarget.style.background = 'transparent';
                                     }
                                 }}
@@ -112,14 +112,14 @@ export default function Header() {
                     {/* CTA cluster */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
                         <Link to="/login" style={{
-                            fontSize: 14, fontWeight: 500, color: C.grey700,
+                            fontSize: 14, fontWeight: 500, color: 'rgba(255,255,255,0.75)',
                             textDecoration: 'none', padding: '6px 14px', borderRadius: 8,
                             letterSpacing: '-0.01em',
                             transition: 'color 0.14s, background 0.14s',
                             fontFamily: 'var(--font-body)',
                         }}
-                            onMouseEnter={e => { e.currentTarget.style.color = C.black; e.currentTarget.style.background = C.surfaceAlt; }}
-                            onMouseLeave={e => { e.currentTarget.style.color = C.grey700; e.currentTarget.style.background = 'transparent'; }}
+                            onMouseEnter={e => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.background = 'rgba(255,255,255,0.08)'; }}
+                            onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.75)'; e.currentTarget.style.background = 'transparent'; }}
                         >
                             Sign in
                         </Link>
@@ -127,8 +127,8 @@ export default function Header() {
                             display: 'inline-flex', alignItems: 'center', gap: 6,
                             fontSize: 13.5, fontWeight: 600,
                             padding: '8px 18px',
-                            background: C.black, color: C.white,
-                            border: `1px solid ${C.black}`,
+                            background: '#ffffff', color: '#000000',
+                            border: `1px solid #ffffff`,
                             borderRadius: 10, textDecoration: 'none',
                             letterSpacing: '-0.01em',
                             boxShadow: '0 2px 10px rgba(0,0,0,0.08)',
@@ -136,12 +136,12 @@ export default function Header() {
                             fontFamily: 'var(--font-body)',
                         }}
                             onMouseEnter={e => {
-                                e.currentTarget.style.background = C.grey700;
+                                e.currentTarget.style.background = 'rgba(255,255,255,0.85)';
                                 e.currentTarget.style.transform = 'translateY(-1px)';
                                 e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)';
                             }}
                             onMouseLeave={e => {
-                                e.currentTarget.style.background = C.black;
+                                e.currentTarget.style.background = '#ffffff';
                                 e.currentTarget.style.transform = 'translateY(0)';
                                 e.currentTarget.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)';
                             }}
@@ -196,10 +196,10 @@ export default function Header() {
                         <Link key={to} to={to} onClick={() => setMobileOpen(false)} style={{
                             padding: '11px 14px',
                             fontSize: 16, fontWeight: 500,
-                            color: isActive(to) ? C.black : C.grey700,
+                            color: isActive(to) ? '#ffffff' : 'rgba(255,255,255,0.75)',
                             textDecoration: 'none',
                             borderRadius: 10,
-                            background: isActive(to) ? C.surfaceAlt : 'transparent',
+                            background: isActive(to) ? 'rgba(255,255,255,0.08)' : 'transparent',
                             letterSpacing: '-0.01em',
                             transition: 'background 0.14s',
                         }}>
@@ -209,16 +209,16 @@ export default function Header() {
                     <div style={{ borderTop: `1px solid ${C.border}`, marginTop: 10, paddingTop: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
                         <Link to="/login" style={{
                             padding: '11px 14px', fontSize: 15, fontWeight: 500,
-                            color: C.grey700, textDecoration: 'none', borderRadius: 10,
+                            color: '#ffffff', textDecoration: 'none', borderRadius: 10,
                             transition: 'background 0.14s',
                         }}>
                             Sign in
                         </Link>
                         <Link to="/signup" style={{
                             padding: '13px 14px', fontSize: 15, fontWeight: 600,
-                            color: C.white, textDecoration: 'none', borderRadius: 10,
-                            border: `1px solid ${C.black}`,
-                            background: C.black, textAlign: 'center',
+                            color: '#000000', textDecoration: 'none', borderRadius: 10,
+                            border: `1px solid #ffffff`,
+                            background: '#ffffff', textAlign: 'center',
                         }}>
                             Start Free Trial
                         </Link>

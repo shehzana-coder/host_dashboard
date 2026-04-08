@@ -69,18 +69,18 @@ export default function UseCases() {
 
     return (
         <section style={{
-            backgroundColor: '#000000',
-            backgroundImage: `url(${abstractDarkBackground})`,
+            backgroundImage: `linear-gradient(rgba(179, 179, 179, 0.92), rgba(179, 179, 179, 0.92)), url(${abstractDarkBackground})`,
             backgroundSize: '100% 100%',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
             padding: '120px 0',
+            color: '#14213d',
         }}>
             <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
                 <div style={{ textAlign: 'center', marginBottom: 52 }}>
                     <Reveal>
-                        <span className="eyebrow" style={{ background: '#000000', border: '1px solid #000000', color: 'rgb(206,206,206)' }}>Use Cases</span>
-                        <h2 className="section-title" style={{ fontFamily: 'var(--font-display)' }}>Built for universities and enterprises.</h2>
+                        <span className="eyebrow" style={{ background: '#b9b9b9', border: '1px solid rgb(177, 177, 177)', color: '#14213d' }}>Use Cases</span>
+                        <h2 className="section-title" style={{ fontFamily: 'var(--font-display)', color: '#14213d' }}>Transform your experience.</h2>
                     </Reveal>
                 </div>
 
@@ -93,9 +93,9 @@ export default function UseCases() {
                                 <button key={key} onClick={() => setActiveTab(key)} style={{
                                     display: 'inline-flex', alignItems: 'center', gap: 8,
                                     padding: '10px 20px',
-                                    background: active ? C.surfaceAlt : C.surface,
-                                    color: active ? C.black : C.textSecond,
-                                    border: `1px solid ${active ? C.black : C.border}`,
+                                    background: active ? '#afafaf' : '#afafaf',
+                                    color: '#14213d',
+                                    border: '1px solid rgb(160, 158, 158)',
                                     borderRadius: 12, fontSize: 13.5, fontWeight: 600,
                                     cursor: 'pointer', fontFamily: 'var(--font-body)',
                                     boxShadow: active ? '0 4px 16px rgba(0,0,0,0.08)' : 'none',
@@ -116,27 +116,28 @@ export default function UseCases() {
                             <h3 style={{
                                 fontFamily: 'var(--font-display)',
                                 fontSize: 'clamp(17px, 3vw, 25px)', fontWeight: 700,
-                                color: C.textPrimary, letterSpacing: '-0.04em',
-                                margin: '0 0 28px', lineHeight: 1.2,
+                                color: '#14213d', letterSpacing: '-0.04em',
+                                margin: '0 0 16px', lineHeight: 1.2,
                             }}>
                                 {uc.headline}
                             </h3>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                                 {uc.items.map(({ title, desc }) => (
                                     <div key={title} style={{
-                                        padding: '18px 20px',
-                                        background: C.surface, border: `1px solid ${C.border}`,
-                                        borderRadius: 14,
-                                        transition: 'border-color 0.14s, background 0.14s',
+                                        padding: '14px 16px',
+                                        background: 'rgb(184, 184, 184)',
+                                        border: '1px solid #9e9e9e',
+                                        borderRadius: 12,
+                                        transition: 'transform 0.14s ease, background 0.14s ease, border-color 0.14s ease',
                                     }}
-                                        onMouseEnter={e => { e.currentTarget.style.borderColor = C.borderDark; e.currentTarget.style.background = C.white; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                                        onMouseLeave={e => { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.background = C.surface; e.currentTarget.style.transform = 'translateY(0)'; }}
+                                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.background = 'rgb(184, 184, 184)'; e.currentTarget.style.borderColor = '#e2e2e2'; }}
+                                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = 'rgb(184, 184, 184)'; e.currentTarget.style.borderColor = '#ececec'; }}
                                     >
                                         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                                            <CheckCircle size={14} color={C.black} style={{ marginTop: 2, flexShrink: 0 }} />
+                                            <CheckCircle size={14} color={'#14213d'} style={{ marginTop: 2, flexShrink: 0 }} />
                                             <div>
-                                                <p style={{ fontSize: 14, fontWeight: 700, color: C.textPrimary, margin: '0 0 3px' }}>{title}</p>
-                                                <p style={{ fontSize: 13.5, color: C.textSecond, margin: 0, lineHeight: 1.6 }}>{desc}</p>
+                                                <p style={{ fontSize: 14, fontWeight: 700, color: '#14213d', margin: '0 0 2px' }}>{title}</p>
+                                                <p style={{ fontSize: 13.5, color: '#14213d', margin: 0, lineHeight: 1.6 }}>{desc}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -150,13 +151,13 @@ export default function UseCases() {
                             borderRadius: 26,
                             overflow: 'hidden',
                             minHeight: 520,
-                            border: `1px solid ${C.border}`,
-                            backgroundColor: '#000000',
+                            border: '1px solid rgb(167, 165, 165)',
+                            backgroundColor: 'rgb(184, 184, 184)',
                         }}>
                             <div style={{ position: 'relative', zIndex: 1, padding: 24, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
                                 <div style={{
-                                    background: 'rgba(0,0,0,0.62)',
-                                    border: '1px solid rgba(206,206,206,0.14)',
+                                    background: 'rgba(170, 170, 170, 0.06)',
+                                    border: '1px solid rgb(167, 165, 165)',
                                     borderRadius: 20,
                                     padding: '28px 24px',
                                     backdropFilter: 'blur(12px)',
@@ -170,28 +171,28 @@ export default function UseCases() {
                                             padding: 10, borderRadius: 12,
                                             background: 'rgba(206,206,206,0.08)',
                                             border: '1px solid rgba(206,206,206,0.14)',
-                                            color: C.textPrimary, display: 'flex',
+                                            color: '#14213d', display: 'flex',
                                         }}>
                                             {uc.icon}
                                         </div>
-                                        <p style={{ fontSize: 14, fontWeight: 700, color: C.textPrimary, margin: 0 }}>
+                                        <p style={{ fontSize: 14, fontWeight: 700, color: '#14213d', margin: 0 }}>
                                             {uc.label} Example
                                         </p>
                                     </div>
 
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
                                         <div style={{
-                                            padding: '10px 14px', background: C.surfaceAlt, border: `1px solid ${C.border}`,
-                                            borderRadius: '12px 12px 4px 12px', fontSize: 13, color: C.textPrimary,
+                                            padding: '10px 14px', background: '#14213d', border: '1px solid rgb(206,206,206)',
+                                            borderRadius: '12px 12px 4px 12px', fontSize: 13, color: 'rgb(206,206,206)',
                                             lineHeight: 1.55, alignSelf: 'flex-end', maxWidth: '85%',
                                         }}>
                                             {uc.items[0].title}?
                                         </div>
                                         <div style={{
                                             padding: '10px 14px',
-                                            background: 'rgba(206,206,206,0.08)',
-                                            border: '1px solid rgba(206,206,206,0.14)',
-                                            borderRadius: '12px 12px 12px 4px', fontSize: 13, color: C.textPrimary,
+                                            background: '#14213d',
+                                            border: '1px solid rgb(206,206,206)',
+                                            borderRadius: '12px 12px 12px 4px', fontSize: 13, color: 'rgb(206,206,206)',
                                             lineHeight: 1.55, alignSelf: 'flex-start', maxWidth: '90%',
                                         }}>
                                             {uc.items[0].desc}
@@ -199,9 +200,9 @@ export default function UseCases() {
                                         <div style={{
                                             display: 'inline-flex', alignItems: 'center', gap: 5,
                                             padding: '3px 10px',
-                                            background: 'rgba(206,206,206,0.08)',
-                                            border: '1px solid rgba(206,206,206,0.14)',
-                                            borderRadius: 999, fontSize: 11, color: 'rgba(206,206,206,0.72)', fontWeight: 600,
+                                            background: '#a8a8a8',
+                                            border: '1px solid rgb(167, 167, 167)',
+                                            borderRadius: 999, fontSize: 11, color: '#14213d', fontWeight: 600,
                                             alignSelf: 'flex-start',
                                         }}>
                                             <FileText size={10} /> Source verified · 94% confidence
@@ -210,14 +211,14 @@ export default function UseCases() {
 
                                     <button style={{
                                         display: 'inline-flex', alignItems: 'center', gap: 6,
-                                        padding: '9px 16px', background: C.black, color: C.white,
-                                        border: `1px solid ${C.black}`, borderRadius: 10,
+                                        padding: '9px 16px', background: 'rgb(184, 184, 184)', color: '#14213d',
+                                        border: '1px solid rgb(146, 146, 146)', borderRadius: 10,
                                         fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
                                         fontFamily: 'var(--font-body)', alignSelf: 'flex-start',
                                         transition: 'background 0.13s, transform 0.13s',
                                     }}
-                                        onMouseEnter={e => { e.currentTarget.style.background = C.grey700; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                                        onMouseLeave={e => { e.currentTarget.style.background = C.black; e.currentTarget.style.transform = 'translateY(0)'; }}
+                                        onMouseEnter={e => { e.currentTarget.style.background = 'rgb(184, 184, 184)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+                                        onMouseLeave={e => { e.currentTarget.style.background = 'rgb(184, 184, 184)'; e.currentTarget.style.transform = 'translateY(0)'; }}
                                     >
                                         View Case Study <ChevronRight size={13} />
                                     </button>

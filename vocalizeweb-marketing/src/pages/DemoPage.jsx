@@ -1005,7 +1005,7 @@ export default function DemoPage() {
             </Section>
 
             {/* ── 5. SCHEDULE FORM & 6. BOTTOM CTA ─────────────────────────────────── */}
-            <section id="schedule" style={{ position: 'relative', overflow: 'hidden', backgroundColor: C.surface }}>
+            <section id="schedule" style={{ position: 'relative', overflow: 'hidden', backgroundColor: 'rgb(206,206,206)' }}>
                 <video 
                     src={bookACallVideo}
                     autoPlay muted loop playsInline
@@ -1014,16 +1014,16 @@ export default function DemoPage() {
                         position: 'absolute', 
                         top: '50%', left: '50%',
                         transform: 'translate(-50%, -50%)',
-                        width: '55%', 
-                        maxWidth: 760,
+                        width: '65%', 
+                        maxWidth: 860,
                         height: 'auto',
-                        borderRadius: 24,
+                        borderRadius: 0,
                         objectFit: 'contain',
                         zIndex: 0,
-                        opacity: 0.22
+                        opacity: 1
                     }}
                 />
-                <div style={{ position: 'relative', zIndex: 1 }}>
+                <div style={{ position: 'relative', zIndex: 1, color: '#000000' }}>
                     <div style={{ paddingTop: 96 }}>
                         <div style={{ maxWidth: 1160, margin: '0 auto', padding: '0 24px' }}>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'start' }}>
@@ -1035,12 +1035,12 @@ export default function DemoPage() {
                                         fontFamily: 'var(--font-display)',
                                         fontSize: 'clamp(17px, 2.8vw, 27px)',
                                         fontWeight: 700, letterSpacing: '0px',
-                                        color: C.textPrimary, margin: '0 0 18px', lineHeight: 1.15,
+                                        color: '#000000', margin: '0 0 18px', lineHeight: 1.15,
                                     }}>
                                         Schedule a personalised<br />30-minute demo.
                                     </h2>
                                     <p style={{
-                                        fontSize: 15, color: C.textSecond, lineHeight: 1.75, margin: '0 0 32px',
+                                        fontSize: 15, color: '#111111', lineHeight: 1.75, margin: '0 0 32px',
                                     }}>
                                         Tell us your use case and we'll tailor the walkthrough — whether you're a
                                         university admissions office, enterprise IT department, or government portal.
@@ -1056,14 +1056,14 @@ export default function DemoPage() {
                                             <div key={title} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                                                 <div style={{
                                                     padding: 8, borderRadius: 9,
-                                                    background: C.white, border: `1px solid ${C.border}`,
-                                                    color: C.black, display: 'flex', flexShrink: 0,
+                                                    background: '#ffffff', border: '1px solid #000000',
+                                                    color: '#000000', display: 'flex', flexShrink: 0,
                                                 }}>
                                                     {icon}
                                                 </div>
                                                 <div>
-                                                    <p style={{ fontSize: 13.5, fontWeight: 600, color: C.textPrimary, margin: '0 0 2px' }}>{title}</p>
-                                                    <p style={{ fontSize: 12.5, color: C.textMuted, margin: 0 }}>{sub}</p>
+                                                    <p style={{ fontSize: 13.5, fontWeight: 600, color: '#000000', margin: '0 0 2px' }}>{title}</p>
+                                                    <p style={{ fontSize: 12.5, color: '#333333', margin: 0 }}>{sub}</p>
                                                 </div>
                                             </div>
                                         ))}
@@ -1073,22 +1073,22 @@ export default function DemoPage() {
                                 {/* Right: form */}
                                 <Reveal delay={0.15}>
                                     <div style={{
-                                        background: C.white,
-                                        border: `1px solid ${C.border}`,
+                                        background: '#ffffff',
+                                        border: '1px solid #000000',
                                         borderRadius: 18, overflow: 'hidden',
                                         boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                                     }}>
                                         {/* Form header */}
                                         <div style={{
                                             padding: '20px 28px',
-                                            borderBottom: `1px solid ${C.border}`,
-                                            background: C.surfaceAlt,
+                                            borderBottom: '1px solid #000000',
+                                            background: '#f7f7f7',
                                             display: 'flex', alignItems: 'center', gap: 12,
                                         }}>
                                             <div style={{
                                                 padding: 9, borderRadius: 10,
-                                                background: C.white, border: `1px solid ${C.border}`,
-                                                color: C.black, display: 'flex',
+                                                background: '#ffffff', border: '1px solid #000000',
+                                                color: '#000000', display: 'flex',
                                             }}>
                                                 <Calendar size={16} />
                                             </div>
@@ -1096,12 +1096,12 @@ export default function DemoPage() {
                                                 <h3 style={{
                                                     fontFamily: 'var(--font-display)',
                                                     fontSize: 15, fontWeight: 700,
-                                                    color: C.textPrimary, margin: '0 0 3px',
+                                                    color: '#000000', margin: '0 0 3px',
                                                     letterSpacing: '1px',
                                                 }}>
                                                     Book your demo slot
                                                 </h3>
-                                                <p style={{ fontSize: 12.5, color: C.textSecond, margin: 0 }}>
+                                                <p style={{ fontSize: 12.5, color: '#111111', margin: 0 }}>
                                                     30 minutes · Free · No commitment
                                                 </p>
                                             </div>
@@ -1123,12 +1123,12 @@ export default function DemoPage() {
                                     fontFamily: 'var(--font-display)',
                                     fontSize: 'clamp(17px, 2.8vw, 27px)',
                                     fontWeight: 700, letterSpacing: '0px',
-                                    color: C.textPrimary, margin: '0 0 14px',
+                                    color: '#000000', margin: '0 0 14px',
                                 }}>
                                     Not ready for a call yet?
                                 </h2>
                                 <p style={{
-                                    fontSize: 15, color: C.textSecond, lineHeight: 1.7, margin: '0 0 36px',
+                                    fontSize: 15, color: '#111111', lineHeight: 1.7, margin: '0 0 36px',
                                 }}>
                                     Start a 14-day free trial. No credit card. No setup fee.
                                     Have a working voice assistant on your website in 5 minutes.
@@ -1136,35 +1136,35 @@ export default function DemoPage() {
                                 <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
                                     <button style={{
                                         display: 'inline-flex', alignItems: 'center', gap: 8,
-                                        padding: '13px 28px', background: C.white, color: C.textPrimary, border: `1px solid ${C.black}`,
+                                        padding: '13px 28px', background: '#ffffff', color: '#000000', border: '1px solid #000000',
                                         borderRadius: 10,
                                         fontSize: 14, fontWeight: 600,
                                         cursor: 'pointer', fontFamily: 'var(--font-body)',
                                         boxShadow: '0 1px 3px rgba(0,0,0,0.25)',
                                         transition: 'background 0.14s, transform 0.14s',
                                     }}
-                                        onMouseEnter={e => { e.currentTarget.style.background = C.surfaceAlt; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                                        onMouseLeave={e => { e.currentTarget.style.background = C.white; e.currentTarget.style.transform = 'translateY(0)'; }}
+                                        onMouseEnter={e => { e.currentTarget.style.background = '#f4f4f4'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+                                        onMouseLeave={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.transform = 'translateY(0)'; }}
                                     >
                                         Start Free Trial <ArrowRight size={15} />
                                     </button>
                                     <button style={{
                                         display: 'inline-flex', alignItems: 'center', gap: 8,
-                                        padding: '13px 22px', background: C.white, color: C.textPrimary,
-                                        border: `1px solid ${C.border}`, borderRadius: 10,
+                                        padding: '13px 22px', background: '#ffffff', color: '#000000',
+                                        border: '1px solid #000000', borderRadius: 10,
                                         fontSize: 14, fontWeight: 500,
                                         cursor: 'pointer', fontFamily: 'var(--font-body)',
                                         transition: 'background 0.14s, border-color 0.14s',
                                     }}
-                                        onMouseEnter={e => { e.currentTarget.style.background = C.surfaceAlt; e.currentTarget.style.borderColor = C.border; }}
-                                        onMouseLeave={e => { e.currentTarget.style.background = C.white; e.currentTarget.style.borderColor = C.border; }}
+                                        onMouseEnter={e => { e.currentTarget.style.background = '#f4f4f4'; e.currentTarget.style.borderColor = '#000000'; }}
+                                        onMouseLeave={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.borderColor = '#000000'; }}
                                     >
                                         View Pricing
                                     </button>
                                 </div>
                                 <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginTop: 22, flexWrap: 'wrap' }}>
                                     {['14-day free trial', 'No credit card', 'Cancel anytime'].map(t => (
-                                        <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: C.textMuted }}>
+                                        <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: '#333333' }}>
                                             <CheckCircle size={13} color={C.green} /> {t}
                                         </div>
                                     ))}
