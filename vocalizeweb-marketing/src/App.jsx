@@ -2,7 +2,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
-import AnnouncementBar from './components/layout/AnnouncementBar'
 import FloatingCTA from './components/ui/FloatingCTA'
 
 import Home from './pages/Home'
@@ -17,7 +16,6 @@ import SignupPage from './pages/SignupPage'
 export default function App() {
   return (
     <BrowserRouter>
-      <AnnouncementBar />
       <Header />
       <main>
         <Routes>
@@ -36,3 +34,4 @@ export default function App() {
     </BrowserRouter>
   )
 }
+

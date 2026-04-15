@@ -1,4 +1,5 @@
-﻿// src/components/ui/FloatingCTA.jsx
+import { SK } from '../styles/tokens';
+// src/components/ui/FloatingCTA.jsx
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Mic, X } from 'lucide-react';
@@ -31,7 +32,7 @@ export default function FloatingCTA() {
         }}>
             <div style={{
                 display: 'flex', alignItems: 'center', gap: 10,
-                background: '#CECECE',
+                background: SK.borderDark,
                 borderRadius: 16,
                 padding: '12px 18px 12px 14px',
                 boxShadow: '0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06)',
@@ -45,7 +46,7 @@ export default function FloatingCTA() {
                     }} />
                     <div style={{
                         width: 36, height: 36, borderRadius: '50%',
-                        background: '#CECECE',
+                        background: SK.borderDark,
                         border: '1px solid #000000',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}>
@@ -54,10 +55,10 @@ export default function FloatingCTA() {
                 </div>
 
                 <div>
-                    <p style={{ fontSize: 13, fontWeight: 600, color: '#000000', margin: 0, letterSpacing: '-0.01em' }}>
+                    <p style={{ fontSize: 13, fontWeight: 600, color: SK.textDark, margin: 0, letterSpacing: '-0.01em' }}>
                         Try VocalizeWeb free
                     </p>
-                    <p style={{ fontSize: 11.5, color: '#000000', margin: 0 }}>
+                    <p style={{ fontSize: 11.5, color: SK.textDark, margin: 0 }}>
                         14 days - No credit card
                     </p>
                 </div>
@@ -65,28 +66,28 @@ export default function FloatingCTA() {
                 <Link to="/signup" style={{
                     fontSize: 12.5, fontWeight: 700,
                     padding: '7px 14px',
-                    background: '#CECECE', color: '#000000',
+                    background: SK.borderDark, color: SK.textDark,
                     border: '1px solid #000000',
                     borderRadius: 9, textDecoration: 'none',
                     flexShrink: 0, letterSpacing: '-0.01em',
                     transition: 'background 0.14s',
                 }}
-                    onMouseEnter={e => e.currentTarget.style.background = '#CECECE'}
-                    onMouseLeave={e => e.currentTarget.style.background = '#CECECE'}
+                    onMouseEnter={e => e.currentTarget.style.background = SK.borderDark}
+                    onMouseLeave={e => e.currentTarget.style.background = SK.borderDark}
                 >
                     Start free
                 </Link>
 
                 <button onClick={handleDismiss} style={{
                     background: 'none', border: 'none', cursor: 'pointer',
-                    color: '#000000', padding: 2,
+                    color: SK.textDark, padding: 2,
                     display: 'flex', alignItems: 'center',
                     flexShrink: 0,
                     transition: 'color 0.14s',
                     marginLeft: 2,
                 }}
-                    onMouseEnter={e => e.currentTarget.style.color = '#000000'}
-                    onMouseLeave={e => e.currentTarget.style.color = '#000000'}
+                    onMouseEnter={e => e.currentTarget.style.color = SK.textDark}
+                    onMouseLeave={e => e.currentTarget.style.color = SK.textDark}
                     aria-label="Dismiss"
                 >
                     <X size={14} />
@@ -96,5 +97,6 @@ export default function FloatingCTA() {
         </div>
     );
 }
+
 
 

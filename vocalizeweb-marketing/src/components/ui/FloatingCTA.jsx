@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Mic, X } from 'lucide-react';
-import { C } from '../../styles/tokens';
+import { SK } from '../../styles/tokens';
 
 export default function FloatingCTA() {
     const [visible, setVisible] = useState(false);
@@ -32,33 +32,33 @@ export default function FloatingCTA() {
         }}>
             <div style={{
                 display: 'flex', alignItems: 'center', gap: 10,
-                background: C.white,
+                background: SK.deepNavy,
                 borderRadius: 16,
                 padding: '12px 18px 12px 14px',
                 boxShadow: '0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06)',
-                border: `1px solid ${C.border}`,
+                border: `1px solid ${SK.borderDark}`,
             }}>
                 <div style={{ position: 'relative', flexShrink: 0 }}>
                     <div style={{
                         position: 'absolute', inset: -6, borderRadius: '50%',
-                        border: '1.5px solid rgba(206,206,206,0.18)',
+                        border: `1.5px solid ${SK.glowPrimary}`,
                         animation: 'ripple 1.8s ease-out infinite',
                     }} />
                     <div style={{
                         width: 36, height: 36, borderRadius: '50%',
-                        background: C.surfaceAlt,
-                        border: `1px solid ${C.border}`,
+                        background: SK.navyMid,
+                        border: `1px solid ${SK.borderDark}`,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}>
-                        <Mic size={16} color={C.black} strokeWidth={2.5} />
+                        <Mic size={16} color={SK.sky500} strokeWidth={2.5} />
                     </div>
                 </div>
 
                 <div>
-                    <p style={{ fontSize: 13, fontWeight: 600, color: C.textPrimary, margin: 0, letterSpacing: '-0.01em' }}>
+                    <p style={{ fontSize: 13, fontWeight: 600, color: SK.textWhite, margin: 0, letterSpacing: '-0.01em' }}>
                         Try VocalizeWeb free
                     </p>
-                    <p style={{ fontSize: 11.5, color: C.textSecond, margin: 0 }}>
+                    <p style={{ fontSize: 11.5, color: SK.textMuted, margin: 0 }}>
                         14 days - No credit card
                     </p>
                 </div>
@@ -66,28 +66,28 @@ export default function FloatingCTA() {
                 <Link to="/signup" style={{
                     fontSize: 12.5, fontWeight: 700,
                     padding: '7px 14px',
-                    background: C.black, color: C.white,
-                    border: `1px solid ${C.black}`,
+                    background: SK.sky500, color: SK.white,
+                    border: `1px solid ${SK.sky500}`,
                     borderRadius: 9, textDecoration: 'none',
                     flexShrink: 0, letterSpacing: '-0.01em',
                     transition: 'background 0.14s',
                 }}
-                    onMouseEnter={e => e.currentTarget.style.background = C.grey700}
-                    onMouseLeave={e => e.currentTarget.style.background = C.black}
+                    onMouseEnter={e => e.currentTarget.style.background = SK.sky400}
+                    onMouseLeave={e => e.currentTarget.style.background = SK.sky500}
                 >
                     Start free
                 </Link>
 
                 <button onClick={handleDismiss} style={{
                     background: 'none', border: 'none', cursor: 'pointer',
-                    color: C.grey700, padding: 2,
+                    color: SK.textMuted, padding: 2,
                     display: 'flex', alignItems: 'center',
                     flexShrink: 0,
                     transition: 'color 0.14s',
                     marginLeft: 2,
                 }}
-                    onMouseEnter={e => e.currentTarget.style.color = C.black}
-                    onMouseLeave={e => e.currentTarget.style.color = C.grey700}
+                    onMouseEnter={e => e.currentTarget.style.color = SK.textWhite}
+                    onMouseLeave={e => e.currentTarget.style.color = SK.textMuted}
                     aria-label="Dismiss"
                 >
                     <X size={14} />
@@ -97,4 +97,3 @@ export default function FloatingCTA() {
         </div>
     );
 }
-

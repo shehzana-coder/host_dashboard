@@ -1,7 +1,6 @@
 // src/components/sections/Integration.jsx
 import { useRef, useState, useEffect } from 'react';
-import { CheckCircle } from 'lucide-react';
-import { C } from '../../styles/tokens';
+import { SK } from '../../styles/tokens';
 
 const Reveal = ({ children, delay = 0 }) => {
     const ref = useRef(null);
@@ -19,74 +18,105 @@ const Reveal = ({ children, delay = 0 }) => {
     );
 };
 
+const CheckMini = () => (
+    <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+        <path d="M2 6l3 3 5-5" stroke={SK.sky300} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+
+const platforms = ['WordPress', 'React', 'Next.js', 'HTML', 'Vue', 'Webflow'];
+
 export default function Integration() {
     return (
-        <section style={{ background: 'rgb(206,206,206)', padding: '90px 0' }}>
-            <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
+        <section style={{
+            background: SK.white,
+            padding: '96px 24px',
+            position: 'relative',
+            overflow: 'hidden',
+        }}>
+            <div style={{ maxWidth: 1080, margin: '0 auto', position: 'relative', zIndex: 1 }}>
                 <Reveal>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 72, alignItems: 'center' }}>
-                        {/* Left */}
+
+                        {/* Left: copy */}
                         <div>
-                            <span className="eyebrow" style={{ color: '#14213d', background: 'rgba(0,0,0,0.06)', borderColor: 'rgba(0,0,0,0.16)' }}>
-                                Integration
-                            </span>
                             <h2 style={{
-                                fontFamily: 'var(--font-display)',
-                                fontSize: 'clamp(19px, 3.2vw, 29px)',
-                                fontWeight: 700, letterSpacing: '-0.04em',
-                                color: '#14213d', margin: '0 0 18px', lineHeight: 1.15,
+                                fontFamily: 'Roboto, sans-serif',
+                                fontSize: 'clamp(20px, 3.2vw, 30px)', fontWeight: 700,
+                                color: SK.textDark, margin: '0 0 18px', lineHeight: 1.2, letterSpacing: '-0.03em',
                             }}>
                                 As simple as adding one line of code.
                             </h2>
-                            <p style={{ fontSize: 15.5, color: '#14213d', lineHeight: 1.78, margin: '0 0 28px' }}>
+
+                            <p style={{ fontSize: 15.5, color: SK.textDarkMut, lineHeight: 1.78, margin: '0 0 28px', fontFamily: 'Roboto, sans-serif' }}>
                                 Works on WordPress, React, Next.js, HTML, Wix, Squarespace, Webflow, and any other platform. No developer required.
                             </p>
+
                             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                                {['WordPress', 'React', 'Next.js', 'HTML', 'Vue', 'Webflow'].map(p => (
+                                {platforms.map(p => (
                                     <span key={p} style={{
-                                        padding: '5px 12px',
-                                        background: '#14213d', border: '1px solid rgb(206,206,206)',
-                                        borderRadius: 9, fontSize: 12.5, fontWeight: 500, color: 'rgb(206,206,206)',
+                                        padding: '5px 12px', borderRadius: 9,
+                                        fontSize: 12.5, fontWeight: 600,
                                         display: 'flex', alignItems: 'center', gap: 5,
+                                        background: SK.sky50,
+                                        border: `1px solid ${SK.borderLight}`,
+                                        color: SK.sky500,
+                                        fontFamily: 'Roboto, sans-serif',
                                     }}>
-                                        <CheckCircle size={11} color={'rgb(206,206,206)'} /> {p}
+                                        <CheckMini /> {p}
                                     </span>
                                 ))}
                             </div>
                         </div>
 
-                        {/* Code snippet */}
-                        <div style={{ background: '#f0f0f0', border: '1px solid rgb(206,206,206)', borderRadius: 16, overflow: 'hidden', boxShadow: '0 12px 40px rgba(0,0,0,0.08)' }}>
-                            <div style={{ padding: '12px 18px', borderBottom: '1px solid rgb(206,206,206)', display: 'flex', gap: 7, alignItems: 'center', background: 'rgb(206,206,206)' }}>
-                                {['#14213d', 'rgb(206,206,206)', 'rgb(206,206,206)'].map((c, i) => (
-                                    <div key={`${c}-${i}`} style={{ width: 11, height: 11, borderRadius: '50%', background: c }} />
-                                ))}
-                                <span style={{ fontSize: 11.5, color: '#14213d', fontFamily: 'var(--font-mono)', marginLeft: 8 }}>
+                        {/* Right: code block */}
+                        <div style={{
+                            borderRadius: 18, overflow: 'hidden',
+                            border: `1px solid ${SK.borderDark}`,
+                            boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
+                        }}>
+                            {/* Title bar */}
+                            <div style={{
+                                padding: '12px 18px',
+                                background: SK.sky50,
+                                borderBottom: `1px solid ${SK.borderLight}`,
+                                display: 'flex', gap: 7, alignItems: 'center',
+                            }}>
+                                <div style={{ width: 11, height: 11, borderRadius: '50%', background: 'rgba(255,100,90,0.55)' }} />
+                                <div style={{ width: 11, height: 11, borderRadius: '50%', background: 'rgba(255,188,40,0.45)' }} />
+                                <div style={{ width: 11, height: 11, borderRadius: '50%', background: 'rgba(40,200,90,0.45)' }} />
+                                <span style={{ fontSize: 12, color: SK.textDarkMut, fontFamily: 'Roboto, sans-serif', marginLeft: 8 }}>
                                     index.html
                                 </span>
                             </div>
-                            <div style={{ padding: '22px 24px', fontFamily: 'var(--font-mono)', fontSize: 13, lineHeight: 2.1, background: '#14213d' }}>
-                                <div><span style={{ color: 'rgb(206,206,206)' }}>&lt;!-- Paste before &lt;/body&gt; --&gt;</span></div>
-                                <div>
-                                    <span style={{ color: 'rgb(206,206,206)' }}>&lt;script</span>
-                                    <span style={{ color: 'rgb(206,206,206)' }}> src</span>
-                                    <span style={{ color: 'rgb(206,206,206)' }}>=</span>
+
+                            {/* Code body */}
+                            <div style={{
+                                padding: '24px 28px',
+                                background: SK.deepNavy,
+                                fontFamily: 'Roboto, sans-serif', fontSize: 13, lineHeight: 2.1,
+                            }}>
+                                <div><span style={{ color: SK.textMuted }}>&lt;!-- Paste before &lt;/body&gt; --&gt;</span></div>
+                                <div><span style={{ color: SK.sky300 }}>&lt;script</span></div>
+                                <div style={{ paddingLeft: 20 }}>
+                                    <span style={{ color: SK.sky400 }}>src</span>
+                                    <span style={{ color: SK.textMuted }}>=</span>
+                                    <span style={{ color: '#6ee7b7' }}>"https://cdn.vocalizeweb.com/widget.js"</span>
                                 </div>
                                 <div style={{ paddingLeft: 20 }}>
-                                    <span style={{ color: 'rgb(206,206,206)' }}>"https://cdn.vocalizeweb.com/widget.js"</span>
+                                    <span style={{ color: SK.sky400 }}>data-key</span>
+                                    <span style={{ color: SK.textMuted }}>= </span>
+                                    <span style={{ color: '#6ee7b7' }}>"YOUR_API_KEY"</span>
                                 </div>
-                                <div style={{ paddingLeft: 20 }}>
-                                    <span style={{ color: 'rgb(206,206,206)' }}>data-key</span>
-                                    <span style={{ color: 'rgb(206,206,206)' }}>= </span>
-                                    <span style={{ color: 'rgb(206,206,206)' }}>"YOUR_API_KEY"</span>
-                                    <span style={{ color: 'rgb(206,206,206)' }}>&gt;&lt;/script&gt;</span>
-                                </div>
+                                <div><span style={{ color: SK.sky300 }}>&gt;&lt;/script&gt;</span></div>
                             </div>
                         </div>
+
                     </div>
                 </Reveal>
             </div>
         </section>
     );
 }
+
 
