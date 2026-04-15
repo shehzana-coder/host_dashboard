@@ -4,9 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
     Mail, Phone, MapPin, Clock, Send, CheckCircle,
     MessageSquare, Building, User, ChevronDown,
-    Github, Linkedin, Twitter, ArrowRight, Mic, AlertCircle
+    Github, Linkedin, Twitter, ArrowRight, Mic
 } from 'lucide-react';
-import { submitContact } from '../services/api';
 
 // ── EyeBrow ────────────────────────────────────────────────────────────────
 const EyeBrow = ({ children, onBlue = false }) => (
@@ -141,7 +140,6 @@ const LoadingDots = () => (
 export default function ContactPage() {
     const [form, setForm] = useState({ name: '', email: '', org: '', type: '', subject: '', message: '' });
     const [errors, setErrors] = useState({});
-    const [apiError, setApiError] = useState('');
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
     const [openFaq, setOpenFaq] = useState(null);
@@ -158,28 +156,13 @@ export default function ContactPage() {
         return e;
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
         const errs = validate();
         if (Object.keys(errs).length) { setErrors(errs); return; }
         setErrors({});
-        setApiError('');
         setLoading(true);
-        try {
-            await submitContact({
-                name: form.name,
-                email: form.email,
-                org: form.org,
-                type: form.type,
-                subject: form.subject,
-                message: form.message,
-            });
-            setSuccess(true);
-        } catch (err) {
-            setApiError(err.message);
-        } finally {
-            setLoading(false);
-        }
+        setTimeout(() => { setLoading(false); setSuccess(true); }, 1500);
     };
 
     const enquiryTypes = [
@@ -317,20 +300,6 @@ export default function ContactPage() {
                                     </div>
                                     <Field label="Subject" placeholder="Brief summary of your question" value={form.subject} onChange={set('subject')} />
                                     <Field label="Message" required placeholder="Tell us about your use case, questions about pricing, or anything else…" value={form.message} onChange={set('message')} error={errors.message} rows={5} />
-                                    {/* API error */}
-                                    {apiError && (
-                                        <div style={{
-                                            display: 'flex', alignItems: 'center', gap: 8,
-                                            padding: '10px 14px',
-                                            background: 'rgba(239,68,68,0.07)',
-                                            border: '1px solid rgba(239,68,68,0.25)',
-                                            borderRadius: 9, fontSize: 13,
-                                            color: '#ef4444',
-                                        }}>
-                                            <AlertCircle size={14} style={{ flexShrink: 0 }} />
-                                            {apiError}
-                                        </div>
-                                    )}
                                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 4 }}>
                                         <p style={{ fontSize: 12, color: SK.textDarkMut, margin: 0 }}>
                                             Fields marked <span style={{ color: SK.sky500 }}>*</span> are required.

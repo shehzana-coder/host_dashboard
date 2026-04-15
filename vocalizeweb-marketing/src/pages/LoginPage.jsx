@@ -1,39 +1,26 @@
 import { SK } from '../styles/tokens';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Lock, ArrowRight, Check, AlertCircle } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Check } from 'lucide-react';
 import { BrandPanel, LoadingDots } from '../components/auth/AuthComponents';
-import { loginUser } from '../services/api';
 
 export default function LoginPage() {
     const [form, setForm] = useState({ email: '', password: '' });
     const [errors, setErrors] = useState({});
-    const [apiError, setApiError] = useState('');
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
 
     const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
         const errs = {};
         if (!form.email) errs.email = 'Email is required';
         if (!form.password) errs.password = 'Password is required';
         if (Object.keys(errs).length) { setErrors(errs); return; }
         setErrors({});
-        setApiError('');
         setLoading(true);
-        try {
-            const data = await loginUser({ email: form.email, password: form.password });
-            // Persist token for downstream dashboard use
-            localStorage.setItem('vw_token', data.token);
-            localStorage.setItem('vw_user', JSON.stringify(data.user));
-            setSuccess(true);
-        } catch (err) {
-            setApiError(err.message);
-        } finally {
-            setLoading(false);
-        }
+        setTimeout(() => { setLoading(false); setSuccess(true); }, 1400);
     };
 
     return (
@@ -189,21 +176,6 @@ export default function LoginPage() {
                                 Forgot password?
                             </button>
                         </div>
-
-                        {/* API error */}
-                        {apiError && (
-                            <div style={{
-                                display: 'flex', alignItems: 'center', gap: 8,
-                                padding: '10px 14px',
-                                background: 'rgba(239,68,68,0.10)',
-                                border: '1px solid rgba(239,68,68,0.30)',
-                                borderRadius: 9, fontSize: 13,
-                                color: '#fca5a5',
-                            }}>
-                                <AlertCircle size={14} style={{ flexShrink: 0 }} />
-                                {apiError}
-                            </div>
-                        )}
 
                         {/* Submit */}
                         <button

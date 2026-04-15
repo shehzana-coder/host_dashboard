@@ -1,9 +1,8 @@
 import { SK } from '../styles/tokens';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Lock, User, Building, ArrowRight, Check, AlertCircle } from 'lucide-react';
+import { Mail, Lock, User, Building, ArrowRight, Check } from 'lucide-react';
 import { BrandPanel, LoadingDots } from '../components/auth/AuthComponents';
-import { registerUser } from '../services/api';
 
 // ── Sky Blue Palette ──────────────────────────────────────────────────────────
 
@@ -49,7 +48,6 @@ const DarkField = ({ label, type = 'text', placeholder, icon: Icon, value, onCha
 export default function SignupPage() {
     const [form, setForm] = useState({ name: '', org: '', email: '', password: '', confirm: '' });
     const [errors, setErrors] = useState({});
-    const [apiError, setApiError] = useState('');
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
     const [step, setStep] = useState(1);
@@ -75,31 +73,15 @@ export default function SignupPage() {
         setStep(2);
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
         const errs = {};
         if (!form.name) errs.name = 'Your name is required';
         if (!form.org) errs.org = 'Organisation name is required';
         if (Object.keys(errs).length) { setErrors(errs); return; }
         setErrors({});
-        setApiError('');
         setLoading(true);
-        try {
-            const data = await registerUser({
-                name: form.name,
-                email: form.email,
-                password: form.password,
-                org: form.org,
-                plan: selectedPlan,
-            });
-            localStorage.setItem('vw_token', data.token);
-            localStorage.setItem('vw_user', JSON.stringify(data.user));
-            setSuccess(true);
-        } catch (err) {
-            setApiError(err.message);
-        } finally {
-            setLoading(false);
-        }
+        setTimeout(() => { setLoading(false); setSuccess(true); }, 1400);
     };
 
     /* Password strength */
@@ -339,21 +321,6 @@ export default function SignupPage() {
                                     })}
                                 </div>
                             </div>
-
-                            {/* API error */}
-                            {apiError && (
-                                <div style={{
-                                    display: 'flex', alignItems: 'center', gap: 8,
-                                    padding: '10px 14px',
-                                    background: 'rgba(239,68,68,0.10)',
-                                    border: '1px solid rgba(239,68,68,0.30)',
-                                    borderRadius: 9, fontSize: 13,
-                                    color: '#fca5a5',
-                                }}>
-                                    <AlertCircle size={14} style={{ flexShrink: 0 }} />
-                                    {apiError}
-                                </div>
-                            )}
 
                             <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
                                 {/* Back */}                                <button type="button" onClick={() => setStep(1)} style={{
